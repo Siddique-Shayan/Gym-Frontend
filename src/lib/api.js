@@ -1,4 +1,6 @@
-const BASE = (import.meta.env.VITE_BASE_URL || "http://localhost:5174/api/v1").replace(/\/$/, "");
+// Accepts either the full API base (https://host/api/v1) or just the backend origin (https://host)
+const RAW_BASE = (import.meta.env.VITE_BASE_URL || "http://localhost:5174/api/v1").trim().replace(/\/+$/, "");
+const BASE = /\/api\/v\d+$/.test(RAW_BASE) ? RAW_BASE : `${RAW_BASE}/api/v1`;
 const TOKEN_KEY = "gym_token";
 
 export const getToken = () => {
